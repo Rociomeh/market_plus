@@ -8,7 +8,6 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/ventas")
 public class VentaController {
 
-    // CRÍTICO: Solo el Cajero o Administrador puede generar transacciones comerciales
     @PostMapping
     @PreAuthorize("hasAnyRole('CAJERO', 'ADMIN')")
     public ResponseEntity<String> registrarVenta() {

@@ -10,7 +10,6 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-// IMPORT CRÍTICO PARA CSRF:
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 
 @SpringBootTest
@@ -25,11 +24,10 @@ public class ProductoControllerTest {
     public void testGuardarProductoComoAdmin_Success() throws Exception {
         String productoJson = "{\"nombre\":\"Leche Entera\",\"precio\":1200.0}";
 
-        // Corregido: .with(csrf()) colocado inmediatamente después de post(...)
         mockMvc.perform(post("/api/productos")
                 .with(csrf())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(productoJson))
-                .andExpect(status().isCreated()); // Espera el estado 201
+                .andExpect(status().isCreated()); 
     }
 }

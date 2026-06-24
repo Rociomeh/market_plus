@@ -9,7 +9,6 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-// IMPORT CRÍTICO PARA CSRF:
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 
 @SpringBootTest
@@ -22,7 +21,6 @@ public class InventarioControllerTest {
     @Test
     @WithMockUser(username = "admin", roles = {"ADMIN"})
     public void testActualizarStockComoAdmin_Success() throws Exception {
-        // El .with(csrf()) va adentro del perform, encadenado al put()
         mockMvc.perform(put("/api/inventario/stock/1")
                 .with(csrf()) 
                 .param("cantidad", "50"))

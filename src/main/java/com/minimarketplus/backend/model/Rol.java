@@ -9,7 +9,7 @@ public class Rol {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     
-    private String nombre; // Ejemplo: "ROLE_ADMIN", "ROLE_CAJERO", "ROLE_CLIENTE"
+    private String nombre; 
 
     public Rol() {}
     public Rol(String nombre) { this.nombre = nombre; }

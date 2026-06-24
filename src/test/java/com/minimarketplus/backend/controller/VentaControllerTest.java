@@ -10,7 +10,6 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-// IMPORT CRÍTICO PARA CSRF:
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 
 @SpringBootTest
@@ -23,7 +22,6 @@ public class VentaControllerTest {
     @Test
     @WithMockUser(username = "cajero_pedro", roles = {"CAJERO"})
     public void testRegistrarVentaComoCajero_Success() throws Exception {
-        // Corregido: .with(csrf()) dentro de los paréntesis del perform()
         mockMvc.perform(post("/api/ventas")
                 .with(csrf())
                 .contentType(MediaType.APPLICATION_JSON))

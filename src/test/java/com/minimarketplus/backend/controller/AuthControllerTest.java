@@ -11,7 +11,6 @@ import org.springframework.http.MediaType;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.web.servlet.MockMvc;
 
-// Importa aquí tu repositorio de usuarios y tu entidad Usuario (ajusta los nombres a tu proyecto)
 import com.minimarketplus.backend.repository.UsuarioRepository;
 import com.minimarketplus.backend.model.Usuario; 
 
@@ -27,21 +26,21 @@ public class AuthControllerTest {
     private MockMvc mockMvc;
 
     @Autowired
-    private UsuarioRepository usuarioRepository; // Inyectamos el repositorio
+    private UsuarioRepository usuarioRepository; 
 
     @Autowired
-    private PasswordEncoder passwordEncoder; // Inyectamos el encoder para encriptar la clave
+    private PasswordEncoder passwordEncoder; 
 
     @BeforeEach
     public void setUp() {
-        usuarioRepository.deleteAll(); // Limpiamos la BD de pruebas
+        usuarioRepository.deleteAll(); 
     
         Usuario admin = new Usuario();
         admin.setUsername("admin");
         admin.setPassword(passwordEncoder.encode("password"));
-        admin.setRol(new Rol("ADMIN")); // Asignamos el nuevo objeto Rol
+        admin.setRol(new Rol("ADMIN")); 
         
-        usuarioRepository.save(admin); // ¡Gracias al cascade, esto guardará el Rol y el Usuario juntos!
+        usuarioRepository.save(admin); 
     }
 
     @Test
@@ -52,7 +51,7 @@ public class AuthControllerTest {
                 .with(csrf())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(loginJson))
-                .andExpect(status().isOk()); // Ahora sí responderá 200 OK
+                .andExpect(status().isOk()); 
     }
 
     @Test
@@ -63,6 +62,6 @@ public class AuthControllerTest {
                 .with(csrf())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(loginInvalidoJson))
-                .andExpect(status().isUnauthorized()); // Responderá 401
+                .andExpect(status().isUnauthorized()); 
     }
 }

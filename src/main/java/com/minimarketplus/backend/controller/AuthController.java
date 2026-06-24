@@ -19,7 +19,7 @@ public class AuthController {
     private AuthenticationManager authenticationManager;
 
     @Autowired
-    private CustomUserDetailsService userDetailsService; // <-- CAMBIAR AQUÍ (antes decía UserDetailsService)
+    private CustomUserDetailsService userDetailsService; 
 
     @Autowired
     private JwtUtil jwtUtil;
@@ -44,7 +44,6 @@ public class AuthController {
         return ResponseEntity.ok(respuesta);
     }
 
-    // Clases DTO internas estáticas para simplificar la transferencia de datos limpia
     public static class LoginRequest {
         private String username;
         private String password;

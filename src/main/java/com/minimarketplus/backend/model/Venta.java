@@ -15,7 +15,7 @@ public class Venta {
 
     @ManyToOne
     @JoinColumn(name = "usuario_id")
-    private Usuario usuarioDecoder; // Cajero o administrador que realiza la venta
+    private Usuario usuarioDecoder; 
 
     public Venta() {}
     public Venta(Long id, Double total, LocalDateTime fecha, Usuario usuarioDecoder) {

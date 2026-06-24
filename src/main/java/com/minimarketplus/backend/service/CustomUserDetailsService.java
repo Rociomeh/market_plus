@@ -21,7 +21,6 @@ public class CustomUserDetailsService implements UserDetailsService {
                 .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado: " + username));
 
         String nombreRol = usuario.getRol().getNombre();
-        // Corrección solicitada: Asegurar consistencia del prefijo ROLE_
         if (!nombreRol.startsWith("ROLE_")) {
             nombreRol = "ROLE_" + nombreRol;
         }

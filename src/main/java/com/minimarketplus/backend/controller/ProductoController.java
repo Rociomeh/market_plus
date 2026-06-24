@@ -17,14 +17,12 @@ public class ProductoController {
     @Autowired
     private ProductoRepository productoRepository;
 
-    // ÉXITO: ADMIN, CAJERO y CLIENTE pueden visualizar el catálogo
     @GetMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'CAJERO', 'CLIENTE')")
     public ResponseEntity<List<Producto>> listarProductos() {
         return ResponseEntity.ok(productoRepository.findAll());
     }
 
-    // CRÍTICO: Operación de edición acotada exclusivamente al perfil ADMINISTRADOR
     @PostMapping
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Producto> guardarProducto(@RequestBody Producto producto) {

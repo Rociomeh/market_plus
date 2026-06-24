@@ -17,7 +17,6 @@ public class ProductoService {
     }
 
     public Producto guardar(Producto producto) {
-        // Aquí se puede añadir sanitización de entradas si es requerido
         if(producto.getNombre() != null) {
             producto.setNombre(producto.getNombre().trim());
         }
